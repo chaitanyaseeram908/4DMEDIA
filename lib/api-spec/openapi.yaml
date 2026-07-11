@@ -3,20 +3,28 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: 4D MEDIA Portfolio API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: portfolio
+    description: Portfolio items
+  - name: leads
+    description: Contact form leads
+  - name: settings
+    description: Site settings
+  - name: admin
+    description: Admin operations
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +32,204 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /portfolio:
+    get:
+      operationId: listPortfolioItems
+      tags: [portfolio]
+      summary: List portfolio items
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of portfolio items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PortfolioItem"
+    post:
+      operationId: createPortfolioItem
+      tags: [portfolio]
+      summary: Create portfolio item (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PortfolioItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+
+  /portfolio/{id}:
+    get:
+      operationId: getPortfolioItem
+      tags: [portfolio]
+      summary: Get a portfolio item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Portfolio item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+    patch:
+      operationId: updatePortfolioItem
+      tags: [portfolio]
+      summary: Update portfolio item (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PortfolioItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PortfolioItem"
+    delete:
+      operationId: deletePortfolioItem
+      tags: [portfolio]
+      summary: Delete portfolio item (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /portfolio/categories:
+    get:
+      operationId: listPortfolioCategories
+      tags: [portfolio]
+      summary: List all portfolio categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+
+  /leads:
+    get:
+      operationId: listLeads
+      tags: [leads]
+      summary: List all leads (admin)
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Submit a contact form lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Lead created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+
+  /leads/{id}:
+    delete:
+      operationId: deleteLead
+      tags: [leads]
+      summary: Delete a lead (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /leads/stats:
+    get:
+      operationId: getLeadStats
+      tags: [leads]
+      summary: Get lead statistics (admin)
+      responses:
+        "200":
+          description: Lead stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadStats"
+
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get site settings
+      responses:
+        "200":
+          description: Site settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+    patch:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update site settings (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteSettingsUpdate"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteSettings"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +240,170 @@ components:
       required:
         - status
 
+    PortfolioItem:
+      type: object
+      required: [id, title, category, imageUrl, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: string
+        beforeImageUrl:
+          type: ["string", "null"]
+        afterImageUrl:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    PortfolioItemInput:
+      type: object
+      required: [title, category, imageUrl]
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: string
+        beforeImageUrl:
+          type: ["string", "null"]
+        afterImageUrl:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+
+    PortfolioItemUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: string
+        beforeImageUrl:
+          type: ["string", "null"]
+        afterImageUrl:
+          type: ["string", "null"]
+        description:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+
+    Lead:
+      type: object
+      required: [id, fullName, mobile, email, service, source, createdAt]
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        mobile:
+          type: string
+        email:
+          type: string
+        service:
+          type: string
+        source:
+          type: string
+        createdAt:
+          type: string
+
+    LeadInput:
+      type: object
+      required: [fullName, mobile, email, service, source]
+      properties:
+        fullName:
+          type: string
+        mobile:
+          type: string
+        email:
+          type: string
+        service:
+          type: string
+        source:
+          type: string
+
+    LeadStats:
+      type: object
+      required: [total, bySource, byService, recent]
+      properties:
+        total:
+          type: integer
+        bySource:
+          type: array
+          items:
+            type: object
+            required: [source, count]
+            properties:
+              source:
+                type: string
+              count:
+                type: integer
+        byService:
+          type: array
+          items:
+            type: object
+            required: [service, count]
+            properties:
+              service:
+                type: string
+              count:
+                type: integer
+        recent:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lead"
+
+    SiteSettings:
+      type: object
+      required: [id, heroHeading, heroTagline, heroTaglineOptions, statsDesigns, statsClients, statsYears, statsSatisfaction]
+      properties:
+        id:
+          type: integer
+        heroHeading:
+          type: string
+        heroTagline:
+          type: string
+        heroTaglineOptions:
+          type: array
+          items:
+            type: string
+        statsDesigns:
+          type: string
+        statsClients:
+          type: string
+        statsYears:
+          type: string
+        statsSatisfaction:
+          type: string
+
+    SiteSettingsUpdate:
+      type: object
+      properties:
+        heroHeading:
+          type: string
+        heroTagline:
+          type: string
+        heroTaglineOptions:
+          type: array
+          items:
+            type: string
+        statsDesigns:
+          type: string
+        statsClients:
+          type: string
+        statsYears:
+          type: string
+        statsSatisfaction:
+          type: string

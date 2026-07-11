@@ -1,0 +1,193 @@
+Build a premium, modern, highly animated portfolio website for my creative design agency called "4D MEDIA".
+
+Do NOT create a dark website. Use a clean, minimal, premium design with a light background (white, cream, light gray) and orange/yellow gradient accents. The website should feel luxurious, modern, and easy to use.
+
+My business provides:
+• YouTube Thumbnails
+• Posters
+• Logos
+• Banners
+• Social Media Designs
+• Branding Graphics
+
+Business Statistics:
+• 999+ Professional Designs Created
+• 19+ Happy Clients
+• 1.5+ Years of Experience
+
+The website should be fully responsive for desktop, tablet, and mobile.
+
+----------------------------------------------------
+WEBSITE SECTIONS
+----------------------------------------------------
+
+1. Hero Section
+• Large modern heading with animated text.
+• Attractive tagline suggestions like:
+   - "Designs That Get Clicks."
+   - "Turning Ideas Into Scroll-Stopping Designs."
+   - "Your Brand Deserves Better Graphics."
+   - "Creative Designs That Drive Results."
+• CTA Button:
+   "Get a Thumbnail"
+• Secondary Button:
+   "View Portfolio"
+
+2. About 4D MEDIA
+Simple introduction about the brand with animated counters.
+
+3. Services
+Show beautiful service cards for:
+• Thumbnail Design
+• Poster Design
+• Logo Design
+• Banner Design
+• Social Media Graphics
+
+4. Portfolio Gallery
+A beautiful masonry/grid gallery.
+
+Each project should have:
+• Category Filter
+• Hover Animation
+• Fullscreen Preview
+
+IMPORTANT:
+Add an Image Comparison Slider (Before / After).
+Users should be able to drag the slider horizontally to compare the original image with the final edited design.
+
+5. Statistics Section
+Animated counters:
+999+
+Designs Created
+
+19+
+Happy Clients
+
+1.5+
+Years Experience
+
+100%
+Client Satisfaction
+
+6. Why Choose 4D MEDIA
+Animated feature cards:
+• Fast Delivery
+• Premium Quality
+• Creative Designs
+• Affordable Pricing
+• Unlimited Creativity
+• Easy Communication
+
+7. Client Contact Section
+Large attractive CTA.
+
+Heading:
+"Let's Create Something Amazing Together"
+
+Button:
+"Get a Thumbnail"
+
+Clicking the button should open a professional lead form asking:
+
+• Full Name
+• Mobile Number
+• Email Address
+• What do you need?
+• Where did you hear about us?
+   - Instagram
+   - YouTube
+   - Friend
+   - Google
+   - Other
+
+Button:
+"Send Request"
+
+Store the submitted information in the backend database and make it visible in an admin dashboard.
+
+8. FAQ Section
+
+9. Footer
+Include:
+Instagram
+YouTube
+WhatsApp
+Email
+Copyright
+
+----------------------------------------------------
+ANIMATIONS
+----------------------------------------------------
+
+Use premium animations with:
+• GSAP
+• Framer Motion
+• Lenis Smooth Scroll
+
+Include:
+• Smooth scrolling
+• Scroll reveal animations
+• Floating elements
+• Magnetic buttons
+• Animated counters
+• Mouse hover effects
+• Card tilt effect
+• Parallax scrolling
+• Gradient glow
+• Text reveal animation
+• Image hover zoom
+• Page transition animation
+• Loading screen animation
+• Cursor animation
+• Scroll progress indicator
+
+Animations should feel smooth and premium, not distracting.
+
+----------------------------------------------------
+ADMIN PANEL
+----------------------------------------------------
+
+Create a secure admin dashboard where I can:
+
+• Upload new portfolio images
+• Delete portfolio images
+• Edit portfolio categories
+• Change Hero Text
+• Change Taglines
+• Update Statistics
+• Manage contact form submissions
+• Export leads as CSV
+
+----------------------------------------------------
+BACKEND
+----------------------------------------------------
+
+Use:
+• Next.js
+• React
+• TypeScript
+• Tailwind CSS
+• PostgreSQL (or Supabase)
+• Prisma ORM
+• NextAuth Authentication
+
+----------------------------------------------------
+PERFORMANCE
+----------------------------------------------------
+
+The website must:
+• Load in under 2 seconds
+• Score 95+ on Google Lighthouse
+• Be SEO optimized
+• Be fully responsive
+• Use lazy loading
+• Use optimized images
+• Have clean folder structure
+• Use reusable components
+
+----------------------------------------------------
+FINAL GOAL
+----------------------------------------------------
+
+The website should look like a premium international creative agency, not a beginner portfolio. Every section should encourage visitors to contact 4D MEDIA and request a design. The overall experience should feel elegant, modern, trustworthy, and visually impressive while remaining simple and easy to navigate.
