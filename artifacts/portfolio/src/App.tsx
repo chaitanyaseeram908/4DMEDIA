@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Admin from "@/pages/Admin";
 import CustomCursor from "@/components/layout/CustomCursor";
+import { LoadingScreen } from "@/components/shared/LoadingScreen";
 import Lenis from '@studio-freight/lenis';
 
 const queryClient = new QueryClient();
@@ -39,15 +40,13 @@ function App() {
     }
 
     requestAnimationFrame(raf);
-
-    return () => {
-      lenis.destroy();
-    };
+    return () => lenis.destroy();
   }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <LoadingScreen />
         <CustomCursor />
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
