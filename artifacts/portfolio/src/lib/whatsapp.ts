@@ -1,21 +1,14 @@
-export function buildWhatsAppUrl(phoneNumber: string, message: string): string {
-  const cleaned = phoneNumber.replace(/\D/g, '');
-  const encoded = encodeURIComponent(message);
-  if (!cleaned) {
-    return `https://wa.me/?text=${encoded}`;
-  }
-  return `https://wa.me/${cleaned}?text=${encoded}`;
-}
+const WHATSAPP_MESSAGE = `Hello 4D MEDIA,
+I found your portfolio website and would like to get a professional design.
 
-export const DEFAULT_WHATSAPP_MESSAGE = `Hello 4D MEDIA,
-I would like to order a Thumbnail Design.
+My Name: 
+My Requirement: `;
 
-Name:
-Phone:
-Requirement:`;
-
-export function openWhatsApp(phoneNumber: string, customMessage?: string) {
-  const message = customMessage || DEFAULT_WHATSAPP_MESSAGE;
-  const url = buildWhatsAppUrl(phoneNumber, message);
+export function openWhatsApp(number?: string | null) {
+  const cleaned = (number || '').replace(/\D/g, '');
+  const encoded = encodeURIComponent(WHATSAPP_MESSAGE);
+  const url = cleaned
+    ? `https://wa.me/${cleaned}?text=${encoded}`
+    : `https://wa.me/?text=${encoded}`;
   window.open(url, '_blank', 'noopener,noreferrer');
 }
