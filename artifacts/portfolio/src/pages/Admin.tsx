@@ -28,7 +28,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { Trash2, Plus, Download, Upload, X, ArrowLeftRight, Image } from 'lucide-react';
 
-const PORTFOLIO_CATEGORIES = ['YouTube Thumbnails', 'Posters', 'Logos', 'Banners', 'Social Media Designs'];
+const PORTFOLIO_CATEGORIES = ['Thumbnails', 'Logos'];
 
 export default function Admin() {
   const [password, setPassword] = useState('');

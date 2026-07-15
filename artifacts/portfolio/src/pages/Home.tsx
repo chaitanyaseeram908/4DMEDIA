@@ -195,14 +195,10 @@ export default function Home() {
               <p className="text-lg text-muted-foreground">Premium design solutions tailored for creators and brands who demand the best.</p>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
               {[
-                { title: "YouTube Thumbnails", icon: MonitorPlay, desc: "High-CTR thumbnails that grab attention and drive clicks on every video." },
-                { title: "Social Media Designs", icon: LayoutGrid, desc: "Cohesive, engaging posts for Instagram, YouTube, Twitter, and beyond." },
-                { title: "Banner Design", icon: ImageIcon, desc: "Professional channel banners and ad creatives that make a bold statement." },
-                { title: "Logo Design", icon: PenTool, desc: "Memorable marks that define your brand identity from day one." },
-                { title: "Poster Design", icon: ImageIcon, desc: "Striking posters for events, promotions, and merchandise." },
-                { title: "Branding Graphics", icon: Zap, desc: "Full visual packages for a consistent, premium brand presence." },
+                { title: "Thumbnail Design", icon: MonitorPlay, desc: "High-CTR thumbnails engineered to grab attention and drive clicks on every video. We combine bold typography, striking visuals, and proven layout principles to maximize your CTR." },
+                { title: "Logo Design", icon: PenTool, desc: "Memorable, timeless logos that define your brand identity from day one. We craft unique marks that look professional across every platform — from YouTube to merchandise." },
               ].map((service, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}>
                   <TiltCard>
@@ -226,7 +222,7 @@ export default function Home() {
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
               <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="max-w-2xl">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6">Selected Work</h2>
-                <p className="text-lg text-muted/70">A showcase of our recent projects across YouTube Thumbnails, Posters, Logos, Banners, and Social Media.</p>
+                <p className="text-lg text-muted/70">A showcase of our recent work across Thumbnail Design and Logo Design for creators and brands.</p>
               </motion.div>
               <Button onClick={handleGetThumbnail} className="bg-primary hover:bg-primary/90 text-white rounded-full interactive border-0 shrink-0 gap-2">
                 <MessageCircle className="w-4 h-4" /> Start Your Project
@@ -288,10 +284,10 @@ export default function Home() {
 
             <Accordion type="single" collapsible className="w-full">
               {[
-                { q: "What is your turnaround time?", a: "For standard thumbnails and social graphics, typically 24-48 hours. Larger branding projects take 3-5 business days." },
+                { q: "What is your turnaround time?", a: "For thumbnails, typically 12-24 hours. For logo design projects, 2-3 business days depending on the complexity and revision rounds." },
                 { q: "Do you offer revisions?", a: "Yes, we offer revisions to ensure you are 100% satisfied with the final result. We work with you until it's perfect." },
                 { q: "How do we communicate during the project?", a: "We primarily use WhatsApp for quick iterations and updates — it's fast, easy, and keeps everything in one place." },
-                { q: "What categories do you design for?", a: "We specialize in YouTube Thumbnails, Posters, Logos, Banners, and Social Media Designs for creators and brands of all sizes." },
+                { q: "What services do you offer?", a: "We specialize in two core services: YouTube Thumbnail Design and Logo Design. Both are crafted to be premium, scroll-stopping, and conversion-focused." },
                 { q: "What are your prices?", a: "Pricing depends on the scope of the project. Contact us on WhatsApp for a quick, custom quote based on your specific needs." },
                 { q: "How do I get started?", a: "Simply click 'Get a Thumbnail' to open a WhatsApp conversation with us. Tell us what you need and we'll take it from there." },
               ].map((faq, i) => (
