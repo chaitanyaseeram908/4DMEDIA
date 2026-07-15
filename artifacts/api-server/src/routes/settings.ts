@@ -23,6 +23,10 @@ async function ensureSettings() {
         statsClients: "19+",
         statsYears: "1.5+",
         statsSatisfaction: "100%",
+        whatsappNumber: "",
+        instagramUrl: "",
+        youtubeUrl: "",
+        emailAddress: "",
       })
       .returning();
     return created;

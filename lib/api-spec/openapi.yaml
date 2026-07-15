@@ -16,8 +16,10 @@ tags:
     description: Contact form leads
   - name: settings
     description: Site settings
-  - name: admin
-    description: Admin operations
+  - name: comparisons
+    description: Before/after comparisons
+  - name: storage
+    description: Object storage
 
 paths:
   /healthz:
@@ -200,6 +202,76 @@ paths:
               schema:
                 $ref: "#/components/schemas/LeadStats"
 
+  /comparisons:
+    get:
+      operationId: listComparisons
+      tags: [comparisons]
+      summary: List all before/after comparisons
+      responses:
+        "200":
+          description: List of comparisons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Comparison"
+    post:
+      operationId: createComparison
+      tags: [comparisons]
+      summary: Create a before/after comparison (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComparisonInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comparison"
+
+  /comparisons/{id}:
+    patch:
+      operationId: updateComparison
+      tags: [comparisons]
+      summary: Update a comparison (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComparisonUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comparison"
+    delete:
+      operationId: deleteComparison
+      tags: [comparisons]
+      summary: Delete a comparison (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
   /settings:
     get:
       operationId: getSettings
@@ -229,6 +301,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SiteSettings"
+
+  /storage/uploads/request-url:
+    post:
+      operationId: requestUploadUrl
+      tags: [storage]
+      summary: Request a presigned upload URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StorageUploadRequestBody"
+      responses:
+        "200":
+          description: Presigned upload URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StorageUploadResponseData"
 
 components:
   schemas:
@@ -365,9 +456,57 @@ components:
           items:
             $ref: "#/components/schemas/Lead"
 
+    Comparison:
+      type: object
+      required: [id, title, category, beforeImageUrl, afterImageUrl, sortOrder, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        beforeImageUrl:
+          type: string
+        afterImageUrl:
+          type: string
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+
+    ComparisonInput:
+      type: object
+      required: [title, category, beforeImageUrl, afterImageUrl]
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+        beforeImageUrl:
+          type: string
+        afterImageUrl:
+          type: string
+        sortOrder:
+          type: integer
+
+    ComparisonUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+        beforeImageUrl:
+          type: string
+        afterImageUrl:
+          type: string
+        sortOrder:
+          type: integer
+
     SiteSettings:
       type: object
-      required: [id, heroHeading, heroTagline, heroTaglineOptions, statsDesigns, statsClients, statsYears, statsSatisfaction]
+      required: [id, heroHeading, heroTagline, heroTaglineOptions, statsDesigns, statsClients, statsYears, statsSatisfaction, whatsappNumber, instagramUrl, youtubeUrl, emailAddress]
       properties:
         id:
           type: integer
@@ -386,6 +525,14 @@ components:
         statsYears:
           type: string
         statsSatisfaction:
+          type: string
+        whatsappNumber:
+          type: string
+        instagramUrl:
+          type: string
+        youtubeUrl:
+          type: string
+        emailAddress:
           type: string
 
     SiteSettingsUpdate:
@@ -406,4 +553,32 @@ components:
         statsYears:
           type: string
         statsSatisfaction:
+          type: string
+        whatsappNumber:
+          type: string
+        instagramUrl:
+          type: string
+        youtubeUrl:
+          type: string
+        emailAddress:
+          type: string
+
+    StorageUploadRequestBody:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+        size:
+          type: integer
+        contentType:
+          type: string
+
+    StorageUploadResponseData:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+        objectPath:
           type: string

@@ -85,6 +85,32 @@ export interface LeadStats {
   recent: Lead[];
 }
 
+export interface Comparison {
+  id: number;
+  title: string;
+  category: string;
+  beforeImageUrl: string;
+  afterImageUrl: string;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export interface ComparisonInput {
+  title: string;
+  category: string;
+  beforeImageUrl: string;
+  afterImageUrl: string;
+  sortOrder?: number;
+}
+
+export interface ComparisonUpdate {
+  title?: string;
+  category?: string;
+  beforeImageUrl?: string;
+  afterImageUrl?: string;
+  sortOrder?: number;
+}
+
 export interface SiteSettings {
   id: number;
   heroHeading: string;
@@ -94,6 +120,10 @@ export interface SiteSettings {
   statsClients: string;
   statsYears: string;
   statsSatisfaction: string;
+  whatsappNumber: string;
+  instagramUrl: string;
+  youtubeUrl: string;
+  emailAddress: string;
 }
 
 export interface SiteSettingsUpdate {
@@ -104,6 +134,21 @@ export interface SiteSettingsUpdate {
   statsClients?: string;
   statsYears?: string;
   statsSatisfaction?: string;
+  whatsappNumber?: string;
+  instagramUrl?: string;
+  youtubeUrl?: string;
+  emailAddress?: string;
+}
+
+export interface StorageUploadRequestBody {
+  name: string;
+  size: number;
+  contentType: string;
+}
+
+export interface StorageUploadResponseData {
+  uploadURL: string;
+  objectPath: string;
 }
 
 export type ListPortfolioItemsParams = {

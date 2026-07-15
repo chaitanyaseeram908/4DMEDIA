@@ -15,4 +15,8 @@ export interface SiteSettings {
   statsClients: string;
   statsYears: string;
   statsSatisfaction: string;
+  whatsappNumber: string;
+  instagramUrl: string;
+  youtubeUrl: string;
+  emailAddress: string;
 }

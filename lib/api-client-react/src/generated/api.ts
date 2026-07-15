@@ -20,6 +20,9 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  Comparison,
+  ComparisonInput,
+  ComparisonUpdate,
   HealthStatus,
   Lead,
   LeadInput,
@@ -29,7 +32,9 @@ import type {
   PortfolioItemInput,
   PortfolioItemUpdate,
   SiteSettings,
-  SiteSettingsUpdate
+  SiteSettingsUpdate,
+  StorageUploadRequestBody,
+  StorageUploadResponseData
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -884,6 +889,297 @@ export function useGetLeadStats<TData = Awaited<ReturnType<typeof getLeadStats>>
 
 
 
+export const getListComparisonsUrl = () => {
+
+
+
+
+  return `/api/comparisons`
+}
+
+/**
+ * @summary List all before/after comparisons
+ */
+export const listComparisons = async ( options?: RequestInit): Promise<Comparison[]> => {
+
+  return customFetch<Comparison[]>(getListComparisonsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListComparisonsQueryKey = () => {
+    return [
+    `/api/comparisons`
+    ] as const;
+    }
+
+
+export const getListComparisonsQueryOptions = <TData = Awaited<ReturnType<typeof listComparisons>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listComparisons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListComparisonsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listComparisons>>> = ({ signal }) => listComparisons({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listComparisons>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListComparisonsQueryResult = NonNullable<Awaited<ReturnType<typeof listComparisons>>>
+export type ListComparisonsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all before/after comparisons
+ */
+
+export function useListComparisons<TData = Awaited<ReturnType<typeof listComparisons>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listComparisons>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListComparisonsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateComparisonUrl = () => {
+
+
+
+
+  return `/api/comparisons`
+}
+
+/**
+ * @summary Create a before/after comparison (admin)
+ */
+export const createComparison = async (comparisonInput: ComparisonInput, options?: RequestInit): Promise<Comparison> => {
+
+  return customFetch<Comparison>(getCreateComparisonUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comparisonInput)
+  }
+);}
+
+
+
+
+
+export const getCreateComparisonMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createComparison>>, TError,{data: BodyType<ComparisonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createComparison>>, TError,{data: BodyType<ComparisonInput>}, TContext> => {
+
+const mutationKey = ['createComparison'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createComparison>>, {data: BodyType<ComparisonInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createComparison(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateComparisonMutationResult = NonNullable<Awaited<ReturnType<typeof createComparison>>>
+    export type CreateComparisonMutationBody = BodyType<ComparisonInput>
+    export type CreateComparisonMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create a before/after comparison (admin)
+ */
+export const useCreateComparison = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createComparison>>, TError,{data: BodyType<ComparisonInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createComparison>>,
+        TError,
+        {data: BodyType<ComparisonInput>},
+        TContext
+      > => {
+      return useMutation(getCreateComparisonMutationOptions(options));
+    }
+
+export const getUpdateComparisonUrl = (id: number,) => {
+
+
+
+
+  return `/api/comparisons/${id}`
+}
+
+/**
+ * @summary Update a comparison (admin)
+ */
+export const updateComparison = async (id: number,
+    comparisonUpdate: ComparisonUpdate, options?: RequestInit): Promise<Comparison> => {
+
+  return customFetch<Comparison>(getUpdateComparisonUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(comparisonUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateComparisonMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateComparison>>, TError,{id: number;data: BodyType<ComparisonUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateComparison>>, TError,{id: number;data: BodyType<ComparisonUpdate>}, TContext> => {
+
+const mutationKey = ['updateComparison'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateComparison>>, {id: number;data: BodyType<ComparisonUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateComparison(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateComparisonMutationResult = NonNullable<Awaited<ReturnType<typeof updateComparison>>>
+    export type UpdateComparisonMutationBody = BodyType<ComparisonUpdate>
+    export type UpdateComparisonMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Update a comparison (admin)
+ */
+export const useUpdateComparison = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateComparison>>, TError,{id: number;data: BodyType<ComparisonUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateComparison>>,
+        TError,
+        {id: number;data: BodyType<ComparisonUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateComparisonMutationOptions(options));
+    }
+
+export const getDeleteComparisonUrl = (id: number,) => {
+
+
+
+
+  return `/api/comparisons/${id}`
+}
+
+/**
+ * @summary Delete a comparison (admin)
+ */
+export const deleteComparison = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteComparisonUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteComparisonMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteComparison>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteComparison>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteComparison'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteComparison>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteComparison(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteComparisonMutationResult = NonNullable<Awaited<ReturnType<typeof deleteComparison>>>
+
+    export type DeleteComparisonMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete a comparison (admin)
+ */
+export const useDeleteComparison = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteComparison>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteComparison>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteComparisonMutationOptions(options));
+    }
+
 export const getGetSettingsUrl = () => {
 
 
@@ -1030,5 +1326,76 @@ export const useUpdateSettings = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getUpdateSettingsMutationOptions(options));
+    }
+
+export const getRequestUploadUrlUrl = () => {
+
+
+
+
+  return `/api/storage/uploads/request-url`
+}
+
+/**
+ * @summary Request a presigned upload URL
+ */
+export const requestUploadUrl = async (storageUploadRequestBody: StorageUploadRequestBody, options?: RequestInit): Promise<StorageUploadResponseData> => {
+
+  return customFetch<StorageUploadResponseData>(getRequestUploadUrlUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(storageUploadRequestBody)
+  }
+);}
+
+
+
+
+
+export const getRequestUploadUrlMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestUploadUrl>>, TError,{data: BodyType<StorageUploadRequestBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestUploadUrl>>, TError,{data: BodyType<StorageUploadRequestBody>}, TContext> => {
+
+const mutationKey = ['requestUploadUrl'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestUploadUrl>>, {data: BodyType<StorageUploadRequestBody>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestUploadUrl(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestUploadUrlMutationResult = NonNullable<Awaited<ReturnType<typeof requestUploadUrl>>>
+    export type RequestUploadUrlMutationBody = BodyType<StorageUploadRequestBody>
+    export type RequestUploadUrlMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Request a presigned upload URL
+ */
+export const useRequestUploadUrl = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestUploadUrl>>, TError,{data: BodyType<StorageUploadRequestBody>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof requestUploadUrl>>,
+        TError,
+        {data: BodyType<StorageUploadRequestBody>},
+        TContext
+      > => {
+      return useMutation(getRequestUploadUrlMutationOptions(options));
     }
 

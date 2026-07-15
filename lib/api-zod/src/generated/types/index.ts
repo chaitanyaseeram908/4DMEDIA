@@ -6,6 +6,9 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './comparison';
+export * from './comparisonInput';
+export * from './comparisonUpdate';
 export * from './healthStatus';
 export * from './lead';
 export * from './leadInput';
@@ -18,3 +21,5 @@ export * from './portfolioItemInput';
 export * from './portfolioItemUpdate';
 export * from './siteSettings';
 export * from './siteSettingsUpdate';
+export * from './storageUploadRequestBody';
+export * from './storageUploadResponseData';

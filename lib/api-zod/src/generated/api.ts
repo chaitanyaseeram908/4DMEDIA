@@ -203,6 +203,79 @@ export const GetLeadStatsResponse = zod.object({
 
 
 /**
+ * @summary List all before/after comparisons
+ */
+export const ListComparisonsResponseItem = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "category": zod.string(),
+  "beforeImageUrl": zod.string(),
+  "afterImageUrl": zod.string(),
+  "sortOrder": zod.number(),
+  "createdAt": zod.string()
+})
+export const ListComparisonsResponse = zod.array(ListComparisonsResponseItem)
+
+
+/**
+ * @summary Create a before/after comparison (admin)
+ */
+export const CreateComparisonBody = zod.object({
+  "title": zod.string(),
+  "category": zod.string(),
+  "beforeImageUrl": zod.string(),
+  "afterImageUrl": zod.string(),
+  "sortOrder": zod.number().optional()
+})
+
+export const CreateComparisonResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "category": zod.string(),
+  "beforeImageUrl": zod.string(),
+  "afterImageUrl": zod.string(),
+  "sortOrder": zod.number(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Update a comparison (admin)
+ */
+export const UpdateComparisonParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateComparisonBody = zod.object({
+  "title": zod.string().optional(),
+  "category": zod.string().optional(),
+  "beforeImageUrl": zod.string().optional(),
+  "afterImageUrl": zod.string().optional(),
+  "sortOrder": zod.number().optional()
+})
+
+export const UpdateComparisonResponse = zod.object({
+  "id": zod.number(),
+  "title": zod.string(),
+  "category": zod.string(),
+  "beforeImageUrl": zod.string(),
+  "afterImageUrl": zod.string(),
+  "sortOrder": zod.number(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete a comparison (admin)
+ */
+export const DeleteComparisonParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeleteComparisonResponse = zod.void()
+
+
+/**
  * @summary Get site settings
  */
 export const GetSettingsResponse = zod.object({
@@ -213,7 +286,11 @@ export const GetSettingsResponse = zod.object({
   "statsDesigns": zod.string(),
   "statsClients": zod.string(),
   "statsYears": zod.string(),
-  "statsSatisfaction": zod.string()
+  "statsSatisfaction": zod.string(),
+  "whatsappNumber": zod.string(),
+  "instagramUrl": zod.string(),
+  "youtubeUrl": zod.string(),
+  "emailAddress": zod.string()
 })
 
 
@@ -227,7 +304,11 @@ export const UpdateSettingsBody = zod.object({
   "statsDesigns": zod.string().optional(),
   "statsClients": zod.string().optional(),
   "statsYears": zod.string().optional(),
-  "statsSatisfaction": zod.string().optional()
+  "statsSatisfaction": zod.string().optional(),
+  "whatsappNumber": zod.string().optional(),
+  "instagramUrl": zod.string().optional(),
+  "youtubeUrl": zod.string().optional(),
+  "emailAddress": zod.string().optional()
 })
 
 export const UpdateSettingsResponse = zod.object({
@@ -238,7 +319,26 @@ export const UpdateSettingsResponse = zod.object({
   "statsDesigns": zod.string(),
   "statsClients": zod.string(),
   "statsYears": zod.string(),
-  "statsSatisfaction": zod.string()
+  "statsSatisfaction": zod.string(),
+  "whatsappNumber": zod.string(),
+  "instagramUrl": zod.string(),
+  "youtubeUrl": zod.string(),
+  "emailAddress": zod.string()
+})
+
+
+/**
+ * @summary Request a presigned upload URL
+ */
+export const RequestUploadUrlBody = zod.object({
+  "name": zod.string(),
+  "size": zod.number(),
+  "contentType": zod.string()
+})
+
+export const RequestUploadUrlResponse = zod.object({
+  "uploadURL": zod.string(),
+  "objectPath": zod.string()
 })
 
 
